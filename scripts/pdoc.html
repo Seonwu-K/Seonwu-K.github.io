@@ -1,0 +1,363 @@
+<!-- PDF 버전 문서 (#print). scripts/pdoc.html을 수정한 뒤 index.html의 <!-- pdoc:start --> 블록에 반영한다. -->
+<div id="pdoc" hidden>
+
+<!-- 1. PROFILE -->
+<article class="page">
+  <header class="ph"><span>PROFILE</span><span>김선우 | 백엔드 개발자</span></header>
+  <div class="pb">
+    <div class="pd-id">
+      <img src="profile.jpg" alt="김선우 프로필 사진" width="96" height="96">
+      <div>
+        <h1>김선우</h1>
+        <p class="pd-role">백엔드 개발자</p>
+        <p class="pd-contact">sunwoo005@naver.com <i>|</i> <a href="https://github.com/Seonwu-K">github.com/Seonwu-K</a> <i>|</i> <a href="https://kimjoraeng.tistory.com/">kimjoraeng.tistory.com</a> <i>|</i> <a href="https://seonwu-k.github.io/">seonwu-k.github.io</a></p>
+      </div>
+    </div>
+    <p class="pd-lead">문제를 발견하고 기록으로 원인을 찾는 개발자입니다.</p>
+    <p class="pd-text">사용자가 겪는 불편에서 문제를 발견하고, 해결은 배포와 운영까지 책임집니다. 원인은 실행 기록과 로그를 모아 찾고, 개선은 다시 측정해 확인합니다. 화장품 성분 서비스를 만들며 사용자와 전문가의 이야기를 직접 듣고, 기술만으로는 부족하고 도메인을 이해해야 맞는 해법이 나온다는 것을 배웠습니다.</p>
+
+    <div class="pd-cards2">
+      <a class="pd-pcard" href="https://www.poudy.site">
+        <span class="k">운영 중 | 2026.08 ~ | 우아한테크코스 팀 프로젝트</span>
+        <b>Poudy ↗</b><span>화장품 전성분 기반 성분 분석 서비스</span>
+        <em>MAU 282 → 578명 <small>운영 첫 30일 → 최근 30일</small></em>
+      </a>
+      <a class="pd-pcard" href="https://www.layerarchive.work">
+        <span class="k">실서비스 운영 중 | 2026.05 ~ | 개인 개발</span>
+        <b>Layer Archive ↗</b><span>그림 수업 관리 시스템(LMS) 겸 게임화 커뮤니티</span>
+        <em>데이터 유실 범위 24시간 → 5분 <small>WAL 아카이빙, 복구 리허설</small></em>
+      </a>
+    </div>
+
+    <h3 class="pd-h">핵심 역량</h3>
+    <div class="pd-cards4">
+      <div><span class="k">문제 정의</span><b>사용자와 팀원의 불편에서 시작합니다</b><p>엑셀과 파일로 관리하던 성분 태그를 근거 검토, 승인, 변경 이력을 다루는 관리자 시스템으로 옮겼고, 사용자 의견을 바탕으로 유튜버 추천 기능을 제안해 출시했습니다.</p></div>
+      <div><span class="k">장애 대응</span><b>장애를 팀이 바로 알게 만듭니다</b><p>자동 롤백에 가려진 배포 실패를 48시간 뒤에야 안 일을 계기로 모니터링과 팀 Discord 배포 알림을 붙여, 배포 실패 감지를 <strong>48시간 → 34초</strong>로 줄였습니다.</p></div>
+      <div><span class="k">측정과 개선</span><b>측정으로 원인을 찾고 다시 재서 확인합니다</b><p>pg_stat_statements로 DB CPU 병목을 추적해 <strong>67.99% → 33.68%</strong>, 구간별 측정으로 해외 리전 실행을 찾아 응답 <strong>0.44 → 0.07~0.11초</strong>로 줄였습니다.</p></div>
+      <div><span class="k">AI 활용</span><b>반복 작업은 AI에, 검증 기준은 직접</b><p>코드 규칙 검사와 LLM 근거 검토를 나눈 Codex와 Claude Code 파이프라인으로 원료 설명 <strong>22,013건</strong>을 생성하고 검증했습니다.</p></div>
+    </div>
+
+    <h3 class="pd-h">기술 스택</h3>
+    <dl class="pd-skills">
+      <dt>Backend</dt><dd>Java 21, Spring Boot, Spring Security, JPA, Spring JDBC, Express.js</dd>
+      <dt>Database</dt><dd>PostgreSQL, MySQL, Redis, SQLite, Flyway</dd>
+      <dt>Infra</dt><dd>AWS(EC2, S3, CodePipeline), Docker, GitHub Actions, Nginx</dd>
+      <dt>Observability</dt><dd>Prometheus, Loki, Grafana, k6, pg_stat_statements</dd>
+      <dt>AI</dt><dd>Claude Code, Codex, LangGraph, LangChain, RAG</dd>
+      <dt>Frontend, Test</dt><dd>TypeScript, Next.js, React, JUnit, Testcontainers, ArchUnit</dd>
+    </dl>
+
+    <h3 class="pd-h">정보</h3>
+    <div class="pd-info">
+      <div><span class="k">교육</span><b>우아한테크코스 8기 백엔드</b><span>우아한형제들 | 2026.02 ~ 2026.12 (수료 예정)</span></div>
+      <div><span class="k">학력</span><b>인하대학교 정보통신공학과 졸업</b><span>2019.03 ~ 2026.02</span></div>
+      <div><span class="k">경력</span><b>CEM Ware STEAMuP 개발팀 인턴</b><span>2025.09 ~ 2025.12</span></div>
+      <div><span class="k">자격증</span><b>정보처리기사, SQLD, 리눅스마스터 2급</b><span>2026.09 | 2022.09 | 2022.04 | OPIc 영어 IM1 (2025.03)</span></div>
+      <div><span class="k">수상</span><b>UMC 6기 데모데이 대상 (1위)</b><span>NEODINARY 주최 | 2024.08.24 | LinkZip</span></div>
+    </div>
+  </div>
+  <footer class="pf"><span>seonwu-k.github.io</span><span class="pn"></span></footer>
+</article>
+
+<!-- 2. EXPERIENCE -->
+<article class="page">
+  <header class="ph"><span>EXPERIENCE</span><span>김선우 | 백엔드 개발자</span></header>
+  <div class="pb">
+    <h2 class="pd-title">경력과 활동</h2>
+
+    <section class="pd-exp">
+      <div class="pd-exp-head"><b>우아한테크코스 8기 백엔드 개발 교육생</b><span>우아한형제들</span><time>2026.02 ~ 2026.12 (수료 예정)</time></div>
+      <ul>
+        <li>4개월간 10개 미션을 통해 객체 간 책임 분배와 계층별 역할 분리 설계 역량 강화</li>
+        <li>5번의 페어 프로그래밍과 현업자 코드 리뷰를 통해 행위 중심 객체 설계와 예외 처리 습관 형성</li>
+        <li>JVM의 바이트코드 실행과 JIT 컴파일 최적화 원리를 주제로 테코톡 발표 진행 (<a href="https://youtu.be/HGCSxKkwSjM">영상</a>)</li>
+        <li>소프트 스킬 워크숍 리드를 맡아 건강한 협업을 위한 피드백과 소통 역량 강화</li>
+        <li>팀 프로젝트 <b>Poudy</b>에서 인프라와 운영 체계, 성분 및 제품 데이터 파이프라인 구축 (3쪽)</li>
+      </ul>
+    </section>
+
+    <section class="pd-exp">
+      <div class="pd-exp-head"><b>STEAMuP 개발팀 인턴</b><span>CEM Ware</span><time>2025.09 ~ 2025.12</time></div>
+      <ul>
+        <li>수학, 과학, 코딩 교육 플랫폼 STEAMuP의 신규 기능 QA와 GitLab 이슈 트래킹</li>
+        <li>코딩 교과목 교육 콘텐츠 개발과 플랫폼 업로드</li>
+      </ul>
+    </section>
+
+    <section class="pd-exp">
+      <div class="pd-exp-head"><b>UMC (IT 연합 동아리) 6기 챌린저, 7기 운영진 (Node 파트장)</b><span></span><time>2024.03 ~ 2024.12</time></div>
+      <ul>
+        <li>부원으로 겪은 불편을 바탕으로 스터디를 GitHub 기반 실습 공유와 개인 메시지 질의응답 방식으로 바꿔 운영</li>
+      </ul>
+      <div class="pd-sub">
+        <div class="pd-sub-head"><b>LinkZip</b> URL 아카이빙 서비스 | 백엔드 리드 (BE 4명) <time>2024.07 ~ 2024.08</time></div>
+        <p class="pd-stack">Express.js, MySQL, Redis, AWS(EC2, RDS, S3, VPC) | <a href="https://github.com/Seonwu-K/Link-zip-BE">GitHub</a></p>
+        <ul>
+          <li>AI API가 URL을 읽지 못해 빠질 뻔한 요약 기능을, 서버에서 제목과 설명, 첫 문단을 추출해 전달하는 방식으로 완성해 <strong>약 60개 참가팀 중 대상(1위)</strong></li>
+          <li>마감 주에 드러난 앱과 서버의 요청/응답 양식 불일치를, 화면별 필요 데이터를 취합해 하나의 기준으로 맞춰 마감 전 통합 완료</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pd-exp">
+      <div class="pd-exp-head"><b>인하대학교 정보통신공학과 학사</b><span>인천</span><time>2019.03 ~ 2026.02 (졸업)</time></div>
+      <div class="pd-sub">
+        <div class="pd-sub-head"><b>IT 기술 뉴스 RAG 챗봇</b> 졸업 캡스톤, 개인 개발 <time>2025.03 ~ 2025.06</time></div>
+        <p class="pd-stack">LangChain, ChromaDB, SolarLLM, IT 뉴스 3,385건 | <a href="https://github.com/Seonwu-K/RAG-news-chatbot">GitHub</a></p>
+        <ul>
+          <li>LLM이 기사에 없는 내용을 답하는 문제를, RAG와 직접 설계한 평가 지표와 테스트셋으로 검증하며 개선해 <strong>정확도 82% → 93%, 환각률 46.7% → 8.5%</strong></li>
+          <li>졸업논문: “LangChain을 활용한 뉴스 QA RAG 설계 및 프롬프트 기법 분석”</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pd-exp">
+      <div class="pd-exp-head"><b>수상</b><span></span><time></time></div>
+      <ul><li>UMC 6기 데모데이 대상 (1위), NEODINARY 주최 (2024.08.24), LinkZip 프로젝트로 수상</li></ul>
+    </section>
+  </div>
+  <footer class="pf"><span>seonwu-k.github.io</span><span class="pn"></span></footer>
+</article>
+
+<!-- 3. POUDY -->
+<article class="page">
+  <header class="ph"><span>PROJECT | POUDY</span><span>김선우 | 백엔드 개발자</span></header>
+  <div class="pb">
+    <div class="pd-proj-head">
+      <div><h2 class="pd-title">Poudy</h2><p class="pd-sub-title">화장품 전성분 기반 성분 분석 서비스</p></div>
+      <p class="pd-links"><a href="https://www.poudy.site">poudy.site</a><a href="https://play.google.com/store/apps/details?id=com.poudy.app&amp;hl=ko">Google Play</a><a href="https://github.com/woowacourse-teams/2026-poudy">팀 저장소</a><a href="https://poudy-technology.vercel.app/">기술 페이지</a></p>
+    </div>
+    <p class="pd-meta">2026.08 ~ 운영 중 | 우아한테크코스 8기 팀 프로젝트 (BE 4명, FE 1명) | 인프라와 운영 체계 구축, 성분 및 제품 데이터 파이프라인 구축, 관리자 API와 기능 개발, 기획과 마케팅 참여</p>
+    <div class="pd-metrics">
+      <div><b>282 → 578명</b><span>MAU, 운영 첫 30일 → 최근 30일</span></div>
+      <div><b>22,013건</b><span>원료 설명 생성과 검증</span></div>
+      <div><b>48시간 → 34초</b><span>배포 실패 감지 (스테이징 실측)</span></div>
+      <div><b>67.99 → 33.68%</b><span>DB 평균 CPU (스테이징 실측)</span></div>
+    </div>
+    <p class="pd-text">전성분을 찾아보지 않아도 써 본 제품과 피하고 싶은 성분을 기준으로 제품을 고르게 돕는 서비스입니다. 웹과 Android 앱으로 운영하며, EC2 5대와 원료 약 2만 건 규모에서 백엔드 t4g.small 1대로 16 req/s를 10분간 오류 없이 처리합니다 (예상 피크 0.4 req/s 가정, p95 약 61ms).</p>
+    <h3 class="pd-h">핵심</h3>
+    <ul class="pd-bullets">
+      <li>원료 22,013건의 소비자용 설명을 <strong>코드 규칙 검사와 LLM 근거 검토를 나눈 파이프라인</strong>(Codex, Claude Code)으로 생성하고 검증</li>
+      <li>단계별 계측으로 문헌 검색 병목을 찾아 LLM 검색을 코드 검색기로 바꾸는 등 개편, <strong>입력 토큰 36.6%, 처리 시간 18.9% 감소</strong></li>
+      <li>엑셀과 파일로 관리하던 성분 태그를 <strong>근거 검토, 승인, 변경 이력을 다루는 관리자 시스템</strong>으로 옮겨 모든 변경 추적</li>
+      <li>pg_stat_statements로 DB CPU 병목을 추적하고 불필요한 성분 조회를 없애 <strong>DB 평균 CPU 67.99% → 33.68%</strong></li>
+      <li>Nginx 공개 API 캐시를 14개 경로로 넓혀 <strong>상품 상세 p95 102.12ms → 16.42ms</strong>, 백엔드 호출 600 → 3회</li>
+      <li>Gradle, CodeBuild 캐시로 <strong>운영 백엔드 빌드 114.6초 → 61.9초</strong> (46% 단축)</li>
+      <li>모니터링과 팀 Discord 배포 알림으로 <strong>배포 실패 감지 48시간 → 34초</strong></li>
+      <li>사용자 의견에서 <strong>유튜버 추천 기능</strong>을 제안하고 채널 선정, 제품 언급 수집부터 DB, API, 화면까지 구현해 출시</li>
+    </ul>
+    <h3 class="pd-h">아키텍처</h3>
+    <p class="pd-cap">요청은 Nginx를 거쳐 Spring Boot로, 배포는 CodePipeline으로, 장애와 배포 실패는 팀 Discord로 모입니다.</p>
+    <div class="fl">
+      <div class="fl-row"><span class="fl-lane">요청</span>
+        <div class="fl-n"><b>웹, Android 앱</b><small>poudy.site</small></div><i class="fl-a">→</i>
+        <div class="fl-n"><b>Nginx</b><small>요청 분기, API 캐시</small></div><i class="fl-a">→</i>
+        <div class="fl-n hl"><b>Spring Boot</b><small>서비스 API</small></div><i class="fl-a">→</i>
+        <div class="fl-n"><b>PostgreSQL</b><small>사설 서브넷 EC2</small></div></div>
+      <div class="fl-row"><span class="fl-lane">배포</span>
+        <div class="fl-n"><b>GitHub</b><small>배포 브랜치</small></div><i class="fl-a">→</i>
+        <div class="fl-n"><b>CodePipeline</b><small>파이프라인</small></div><i class="fl-a">→</i>
+        <div class="fl-n hl"><b>CodeBuild</b><small>Gradle 캐시</small></div><i class="fl-a">→</i>
+        <div class="fl-n"><b>CodeDeploy</b><small>헬스 체크, 자동 롤백</small></div></div>
+      <div class="fl-row"><span class="fl-lane">관측</span>
+        <div class="fl-n"><b>Alloy</b><small>서버마다 지표, 로그</small></div><i class="fl-a">→</i>
+        <div class="fl-n"><b>Prometheus, Loki</b><small>모니터링 서버</small></div><i class="fl-a">→</i>
+        <div class="fl-n"><b>Grafana</b><small>대시보드, 경보</small></div><i class="fl-a">→</i>
+        <div class="fl-n hl"><b>팀 Discord</b><small>Cloudflare Workers</small></div></div>
+      <div class="fl-row"><span class="fl-lane">배포 알림</span>
+        <div class="fl-n"><b>CodeDeploy</b><small>배포 상태</small></div><i class="fl-a">→</i>
+        <div class="fl-n hl"><b>배포 상태 수집기</b><small>롤백된 실패 확인</small></div><i class="fl-a">→</i>
+        <div class="fl-n"><b>팀 Discord</b><small>34초 뒤 알림</small></div></div>
+      <div class="fl-row"><span class="fl-lane">데이터</span>
+        <div class="fl-n"><b>근거 조사</b><small>KCIA, Europe PMC</small></div><i class="fl-a">→</i>
+        <div class="fl-n"><b>설명 초안</b><small>LLM 에이전트</small></div><i class="fl-a">→</i>
+        <div class="fl-n hl"><b>코드 규칙 검사</b><small>통과한 결과만</small></div><i class="fl-a">→</i>
+        <div class="fl-n"><b>관리자 승인</b><small>변경 이력 기록</small></div><i class="fl-a">→</i>
+        <div class="fl-n"><b>서비스 DB</b><small>릴리스 검증 후</small></div></div>
+    </div>
+    <div class="pd-shots pd-shots4">
+      <figure><img src="assets/screens/print/poudy-main-youtubers.jpg" alt="메인 화면의 유튜버 추천 영역"><figcaption>메인: 유튜버별 추천 제품</figcaption></figure>
+      <figure><img src="assets/screens/print/poudy-youtuber.jpg" alt="유튜버 추천 제품 목록"><figcaption>유튜버 추천 제품</figcaption></figure>
+      <figure><img src="assets/screens/print/poudy-pouch-avoid.jpg" alt="파우치의 안 맞을 수 있는 성분"><figcaption>파우치: 안 맞을 수 있는 성분</figcaption></figure>
+      <figure><img src="assets/screens/print/poudy-similar.jpg" alt="성분 유사 제품 목록"><figcaption>성분 유사 제품</figcaption></figure>
+    </div>
+  </div>
+  <footer class="pf"><span>seonwu-k.github.io</span><span class="pn"></span></footer>
+</article>
+
+<!-- 4. POUDY 트러블슈팅 -->
+<article class="page">
+  <header class="ph"><span>PROJECT | POUDY | 트러블슈팅</span><span>김선우 | 백엔드 개발자</span></header>
+  <div class="pb">
+    <div class="pd-proj-head"><div><h2 class="pd-title">Poudy 트러블슈팅</h2></div><p class="pd-count">6건 중 3건 | 나머지는 <a href="https://seonwu-k.github.io/#projects">웹</a>에서</p></div>
+    <section class="pd-case">
+      <p class="pd-case-meta"><span>장애 감지</span><time>2026.09</time><b>배포 실패 감지 48시간 → 34초</b></p>
+      <h3>자동 롤백에 가려진 배포 실패를 모니터링과 팀 알림으로 바로 알게 만들기</h3>
+      <dl>
+        <dt>원인</dt><dd><ul>
+          <li>검색어 데이터 파일을 S3에 올려 두지 않아 백엔드가 기동하지 못했습니다.</li>
+          <li>자동 롤백으로 화면이 정상으로 보여, 팀 누구도 48시간 동안 실패와 롤백이 반복되는 것을 몰랐습니다.</li>
+          <li>기존 CloudWatch, SNS 메일은 EC2 생존만 봐서 프로세스만 멈춘 장애를 놓쳤습니다.</li></ul></dd>
+        <dt>해결</dt><dd><ul>
+          <li>운영과 스테이징 서버마다 Alloy로 프로세스, 자원, 로그를 모아 Prometheus, Loki, Grafana에서 확인</li>
+          <li>Blackbox로 공개 주소를 외부에서 검사하고, 알림은 담당자 메일 대신 팀 공용 Discord 채널로 모음</li>
+          <li>배포 상태 수집기가 AWS 배포 실패를 확인해 Discord로 알리도록 해 자동 롤백에 가려진 실패도 알림</li></ul></dd>
+        <dt>결과</dt><dd><ul>
+          <li><strong>롤백된 배포 실패를 34초 뒤 Discord로 전송</strong> (스테이징 실측), 운영과 스테이징에 적용</li>
+          <li>스테이징에서 백엔드를 멈췄을 때 2~3분 안에 알림, 서버 접속 없이 Grafana 대시보드 7개로 확인</li></ul></dd>
+      </dl>
+    </section>
+    <section class="pd-case">
+      <p class="pd-case-meta"><span>성능</span><time>2026.10</time><b>DB 평균 CPU 67.99 → 33.68%</b></p>
+      <h3>부하 테스트에서 확인된 DB CPU 병목을 pg_stat_statements로 추적해 줄이기</h3>
+      <dl>
+        <dt>원인</dt><dd><ul>
+          <li>화면 API 8종 시나리오(44 req/s)에서 상품 목록과 자동완성 쿼리가 화면에 쓰지 않는 성분까지 조회했습니다.</li>
+          <li>앞선 1차 시험에서는 검색어 없는 상품 목록 쿼리가 불필요한 CTE와 self-join으로 약 154만 행을 읽고 버렸습니다.</li></ul></dd>
+        <dt>해결</dt><dd><ul>
+          <li>화면에 필요한 성분만 조회하고, 포함 성분 상품을 먼저 고르는 순서를 함께 적용</li>
+          <li>검색어가 없는 경로에서는 필요 없는 CTE와 조인을 건너뛰도록 변경</li>
+          <li>전후를 같은 조건으로 다시 측정하고, 응답 내용이 달라지지 않았는지까지 검증</li></ul></dd>
+        <dt>결과</dt><dd><ul>
+          <li><strong>DB 평균 CPU 67.99% → 33.68%, 반환 행 79.7% 감소</strong>, 실패 0 (2차, 44 req/s)</li>
+          <li>상품 목록 p95 252.98ms → 95.84ms, 실패 0 (1차, 15 req/s). 스테이징 합성 시나리오 측정</li></ul></dd>
+      </dl>
+    </section>
+    <section class="pd-case">
+      <p class="pd-case-meta"><span>데이터</span><time>2026.08 ~</time><b>원료 설명 22,013건</b></p>
+      <h3>소비자용 설명이 없던 원료 22,013건을 코드 검사와 LLM 검토를 나눈 파이프라인으로 생성하고 검증</h3>
+      <dl>
+        <dt>원인</dt><dd><ul>
+          <li>원료 한 건의 수집, 가공, 검증과 작업 조율까지 모델 하나에 맡겨, 3일 동안 사용 한도를 쓰고도 쓸 만한 데이터를 얻지 못했습니다.</li>
+          <li>근거를 찾지 못하는 원료를 빼 둘 자리도, 시도 횟수 상한도 없어 같은 검증만 되풀이했습니다.</li></ul></dd>
+        <dt>해결</dt><dd><ul>
+          <li>정리와 중복 검사는 Python 코드, 근거 찾기와 설명 쓰기, 검토만 LLM 에이전트(Claude Code, Codex)가 맡도록 분리</li>
+          <li>코드 검사 규칙을 통과한 결과만 반영하고, 반복 실패는 사유를 남겨 보류 큐로 보낸 뒤 다음 원료로 진행</li>
+          <li>단계별 계측으로 문헌 검색이 가장 오래 걸리는 병목임을 찾고, LLM 기반 검색을 코드 검색기로 교체</li></ul></dd>
+        <dt>결과</dt><dd><ul>
+          <li><strong>설명문 22,013건 생성과 검증</strong>, 검증 미통과 성분 재조사 자동화</li>
+          <li><strong>입력 토큰 36.6%, 처리 시간 18.9% 감소</strong></li></ul></dd>
+      </dl>
+    </section>
+    <aside class="pd-more"><b>웹에서 볼 수 있는 나머지 사례</b><ul>
+      <li><span>장애</span>접속이 모두 막힌 운영 백엔드 서버를 디스크 복제로 원인을 찾아 복구 <em>약 10시간 만에 복구</em></li>
+      <li><span>데이터</span>엑셀과 파일로 관리하던 성분 태그를 관리자 시스템으로 옮겨 모든 변경의 근거와 처리 과정 추적 <em>불일치 1,086건 분리</em></li>
+      <li><span>장애</span>프론트 서버 메모리 부족 장애를 재현해 원인을 찾고 메모리 할당 제한으로 사용량 감소 <em>372 → 261MiB</em></li>
+    </ul><a href="https://seonwu-k.github.io/#projects">seonwu-k.github.io ↗</a></aside>
+  </div>
+  <footer class="pf"><span>seonwu-k.github.io</span><span class="pn"></span></footer>
+</article>
+
+<!-- 5. LAYER ARCHIVE -->
+<article class="page">
+  <header class="ph"><span>PROJECT | LAYER ARCHIVE</span><span>김선우 | 백엔드 개발자</span></header>
+  <div class="pb">
+    <div class="pd-proj-head">
+      <div><h2 class="pd-title">Layer Archive</h2><p class="pd-sub-title">그림 수업 관리 시스템(LMS) 겸 게임화 커뮤니티</p></div>
+      <p class="pd-links"><a href="https://www.layerarchive.work">layerarchive.work</a><a href="https://github.com/Seonwu-K/layer-studio-showcase">핵심 코드 저장소</a></p>
+    </div>
+    <p class="pd-meta">2026.05 ~ 현재 | 실서비스 운영 중 (일러스트 강사 의뢰, 개인 개발) | 요구 정리부터 백엔드, 프론트엔드, 배포와 운영까지 담당 | Spring Boot 3.4, Java 21, PostgreSQL, Next.js 15</p>
+    <div class="pd-metrics">
+      <div><b>24시간 → 5분</b><span>DB 데이터 유실 범위</span></div>
+      <div><b>2분 20초</b><span>새 EC2 전체 복구</span></div>
+      <div><b>0.44 → 0.07~0.11초</b><span>프록시 경유 응답</span></div>
+      <div><b>200 → 0건</b><span>동시 요청 250건 중 실패</span></div>
+    </div>
+    <p class="pd-text">“학생이 과제를 게임처럼 흥미롭게 하면서도 제 기능은 했으면 좋겠다”는 일러스트 강사의 의뢰로 시작했습니다. 강사가 미션을 내면 수강생이 그림을 제출하고, 강사가 검수와 첨삭으로 피드백합니다.</p>
+    <h3 class="pd-h">핵심</h3>
+    <ul class="pd-bullets">
+      <li>동시 좋아요 요청을 사용자 행 비관적 락과 멱등 API로 처리해 <strong>250건 동시 요청 실패 200건 → 0건</strong></li>
+      <li>하루 1회 백업을 WAL 아카이빙으로 바꿔 <strong>유실 범위 24시간 → 5분, 전체 복구 약 2분 20초</strong></li>
+      <li>게시글 목록 API의 N+1을 목록 전용 DTO로 없애 <strong>쿼리 53회 → 4회, 응답 중앙값 약 11ms → 3.5ms</strong></li>
+      <li>구간별 측정으로 프론트 함수의 해외 리전 실행을 찾아 리전 재지정, <strong>응답 0.44초 → 0.07~0.11초</strong></li>
+      <li>큰 파일 전용 백엔드 직접 업로드와 브라우저 HEIC 변환으로 <strong>휴대폰 원본 사진 10MB까지 업로드</strong></li>
+      <li>포인트 원장을 기준 데이터로 삼고 ArchUnit 규칙으로 변경 경로를 묶어 <strong>모든 포인트 변동 이력 추적</strong></li>
+      <li>Codex PR 리뷰, 기능별 E2E 검사 CI, Claude Code 훅으로 <strong>리뷰와 테스트를 거쳐 머지하는 흐름</strong> 구축</li>
+    </ul>
+    <h3 class="pd-h">아키텍처</h3>
+    <p class="pd-cap">관리형 DB 대신 EC2 Docker에 DB를 두고, WAL 아카이빙과 복구 리허설로 유실 범위와 복구 시간을 직접 확인합니다.</p>
+    <div class="fl">
+      <div class="fl-row"><span class="fl-lane">요청</span>
+        <div class="fl-n"><b>브라우저</b><small>수강생, 강사</small></div><i class="fl-a">→</i>
+        <div class="fl-n hl"><b>Next.js</b><small>Vercel, 서울 리전</small></div><i class="fl-a">→</i>
+        <div class="fl-n"><b>Spring Boot</b><small>EC2 Docker</small></div><i class="fl-a">→</i>
+        <div class="fl-n"><b>PostgreSQL</b><small>EC2 Docker</small></div></div>
+      <div class="fl-row"><span class="fl-lane">업로드</span>
+        <div class="fl-n"><b>휴대폰 사진</b><small>HEIC 브라우저 변환</small></div><i class="fl-a"><em>4.5MB 초과</em>→</i>
+        <div class="fl-n hl"><b>백엔드 직접 업로드</b><small>원본 10MB까지</small></div></div>
+      <div class="fl-row"><span class="fl-lane">백업</span>
+        <div class="fl-n"><b>PostgreSQL</b><small>변경 로그(WAL)</small></div><i class="fl-a">→</i>
+        <div class="fl-n hl"><b>pgBackRest</b><small>전체, 증분, WAL</small></div><i class="fl-a">→</i>
+        <div class="fl-n"><b>Amazon S3</b><small>백업 저장소</small></div><i class="fl-a">→</i>
+        <div class="fl-n"><b>새 EC2</b><small>복구 리허설 2분 20초</small></div></div>
+      <div class="fl-row"><span class="fl-lane">개발</span>
+        <div class="fl-n"><b>Claude Code 훅</b><small>테스트 삭제, 비밀값 차단</small></div><i class="fl-a">→</i>
+        <div class="fl-n"><b>PR</b><small>Codex 리뷰</small></div><i class="fl-a">→</i>
+        <div class="fl-n hl"><b>GitHub Actions</b><small>기능별 E2E 검사</small></div><i class="fl-a">→</i>
+        <div class="fl-n"><b>머지, 배포</b><small>EC2 Docker</small></div></div>
+    </div>
+    <div class="pd-shots pd-shots3">
+      <figure><img src="assets/screens/print/la-mission.jpg" alt="미션 목록과 상세"><figcaption>미션: 난이도, 마감, 보상 확인</figcaption></figure>
+      <figure><img src="assets/screens/print/la-submit.jpg" alt="미션 제출 화면"><figcaption>제출: 설명과 그림 업로드</figcaption></figure>
+      <figure><img src="assets/screens/print/la-feedback.jpg" alt="강사 검수 피드백"><figcaption>검수: 첨삭 이미지와 피드백</figcaption></figure>
+    </div>
+  </div>
+  <footer class="pf"><span>seonwu-k.github.io</span><span class="pn"></span></footer>
+</article>
+
+<!-- 6. LAYER ARCHIVE 트러블슈팅 -->
+<article class="page">
+  <header class="ph"><span>PROJECT | LAYER ARCHIVE | 트러블슈팅</span><span>김선우 | 백엔드 개발자</span></header>
+  <div class="pb">
+    <div class="pd-proj-head"><div><h2 class="pd-title">Layer Archive 트러블슈팅</h2></div><p class="pd-count">4건 중 3건 | 나머지는 <a href="https://seonwu-k.github.io/#projects">웹</a>에서</p></div>
+    <section class="pd-case">
+      <p class="pd-case-meta"><span>복구</span><time>2026.09</time><b>유실 범위 24시간 → 5분</b></p>
+      <h3>EC2 Docker DB의 데이터 유실 범위를 WAL 아카이빙으로 줄이고 복구 리허설로 검증</h3>
+      <dl>
+        <dt>원인</dt><dd><ul>
+          <li>하루 1회 pg_dump 백업으로는 최대 24시간의 데이터를 잃을 수 있었습니다.</li>
+          <li>절반이 잘린 덤프도 pg_restore --list 검사를 통과해, 백업 성공만으로는 복구 가능성을 알 수 없었습니다.</li></ul></dd>
+        <dt>해결</dt><dd><ul>
+          <li>pgBackRest로 전체, 증분 백업과 WAL 아카이빙을 S3에 구성</li>
+          <li>특정 시점 복원(PITR)과 새 EC2 전체 복구를 직접 리허설하고, 리허설에서 찾은 저장소 인증 실패와 WAL 오염 문제를 절차서에 반영</li></ul></dd>
+        <dt>결과</dt><dd><ul>
+          <li><strong>유실 범위 24시간 → 5분</strong> (실측 132초), DB 복원 약 10초, <strong>새 EC2 전체 복구 약 2분 20초</strong></li>
+          <li>리허설 비용 약 $0.013으로 분기마다 반복 검증 가능 (2026-09-01~02, DB 30.6MB)</li></ul></dd>
+      </dl>
+    </section>
+    <section class="pd-case">
+      <p class="pd-case-meta"><span>동시성</span><time>2026.07</time><b>실패 200 → 0건</b></p>
+      <h3>같은 사용자의 동시 좋아요 요청을 비관적 락과 멱등 API로 처리</h3>
+      <dl>
+        <dt>원인</dt><dd><ul>
+          <li>“조회 후 추가 또는 삭제”로 처리해, 동시 요청이 둘 다 “없음”으로 읽고 추가하다 중복 제약 오류가 났습니다.</li>
+          <li>토글 방식이라 응답이 늦어 다시 누르면 방금 누른 좋아요가 지워졌습니다.</li></ul></dd>
+        <dt>해결</dt><dd><ul>
+          <li>처리 전체를 한 트랜잭션으로 묶고 SELECT … FOR UPDATE로 사용자 행을 잠가 순서대로 처리</li>
+          <li>토글 API를 liked: true/false처럼 최종 상태를 지정하는 API로 변경하고, 단계마다 동시 요청과 재시도 테스트를 다시 실행</li></ul></dd>
+        <dt>결과</dt><dd><ul>
+          <li><strong>요청 5개를 동시에 50번 보냈을 때 실패 200건 → 0건</strong> (250건 중), 재전송 시 좋아요 유지 0% → 100%</li></ul></dd>
+      </dl>
+    </section>
+    <section class="pd-case">
+      <p class="pd-case-meta"><span>성능</span><time>2026.09</time><b>응답 0.44 → 0.07~0.11초</b></p>
+      <h3>구간별 측정으로 프론트 함수의 해외 리전 실행을 찾아 응답 지연 해소</h3>
+      <dl>
+        <dt>원인</dt><dd><ul>
+          <li>DB를 쓰지 않는 헬스 체크도 0.4~0.5초가 걸렸고, 백엔드를 서울 EC2로 옮겨도 그대로였습니다.</li>
+          <li>같은 백엔드를 직접 호출하면 0.04초, Vercel 프록시를 거치면 0.44초였고, Vercel 함수가 미국 동부 리전에서 실행되고 있었습니다.</li></ul></dd>
+        <dt>해결</dt><dd><ul>
+          <li>Vercel 함수 실행 리전을 서울(icn1)로 지정</li>
+          <li>프록시 경유, DB 조회 포함, 백엔드 직접의 세 경로를 같은 방식으로 다시 측정</li></ul></dd>
+        <dt>결과</dt><dd><ul>
+          <li><strong>프록시 경유 헬스 체크 0.44초 → 0.07~0.11초</strong>, DB 조회 포함 목록 0.46~0.48초 → 0.10~0.19초</li></ul></dd>
+      </dl>
+    </section>
+    <aside class="pd-more"><b>웹에서 볼 수 있는 나머지 사례</b><ul>
+      <li><span>성능</span>게시글 목록 조회의 N+1을 목록 전용 DTO로 없애 쿼리 수 감소 <em>쿼리 53 → 4회</em></li>
+    </ul><a href="https://seonwu-k.github.io/#projects">seonwu-k.github.io ↗</a></aside>
+  </div>
+  <footer class="pf"><span>seonwu-k.github.io</span><span class="pn"></span></footer>
+</article>
+
+</div>

@@ -507,15 +507,19 @@
   if (location.hash.startsWith('#log-')) openCase(location.hash.slice(1));
 })();
 
-/* ---- PDF 버전: #print 문서 화면 (모든 탭과 사례를 펼친 A4 인쇄용 화면) ---- */
+/* ---- PDF 버전: #print 문서 화면 (A4 쪽 단위로 정리한 별도 문서 #pdoc) ---- */
 (() => {
   const root = document.documentElement;
-  let bar = null, savedTheme = null, openedDetails = [], fromPrint = false;
+  const doc = document.getElementById('pdoc');
+  if (!doc) return;
+  let bar = null, savedTheme = null, fromPrint = false;
+  const pages = [...doc.querySelectorAll('.page')];
+  pages.forEach((pg, i) => { const pn = pg.querySelector('.pn'); if (pn) pn.textContent = (i + 1) + ' / ' + pages.length; });
   function makeBar() {
     bar = document.createElement('div');
     bar.className = 'pv-bar';
     bar.innerHTML = '<a href="#">← 웹 화면으로</a><button type="button">PDF로 저장</button>' +
-      '<span>인쇄 창에서 대상 "PDF로 저장", 용지 A4, "배경 그래픽" 켜기</span>';
+      '<span>인쇄 창에서 대상 "PDF로 저장", 용지 A4, 여백 "없음", "배경 그래픽" 켜기</span>';
     bar.querySelector('button').addEventListener('click', () => window.print());
     bar.querySelector('a').addEventListener('click', e => {
       e.preventDefault();
@@ -528,23 +532,15 @@
   function setView(on) {
     if (on === root.classList.contains('pv')) return;
     root.classList.toggle('pv', on);
+    doc.hidden = !on;
     if (on) {
       savedTheme = root.dataset.theme; root.dataset.theme = 'light';
-      document.querySelectorAll('.case-body').forEach(b => {
-        if (!b.querySelector(':scope > .pv-case-title') && b.dataset.title) {
-          const h = document.createElement('h5'); h.className = 'pv-case-title'; h.textContent = b.dataset.title; b.prepend(h);
-        }
-      });
-      openedDetails = [...document.querySelectorAll('details:not([open])')];
-      openedDetails.forEach(d => { d.open = true; });
       if (!bar) makeBar();
       document.title = '김선우_포트폴리오';
     } else {
       if (savedTheme) root.dataset.theme = savedTheme;
-      openedDetails.forEach(d => { d.open = false; }); openedDetails = [];
       document.title = '김선우 | 백엔드 개발자 포트폴리오';
     }
-    if (window.fitDiagrams) requestAnimationFrame(() => window.fitDiagrams());
   }
   const sync = () => setView(location.hash === '#print');
   window.addEventListener('hashchange', sync);
