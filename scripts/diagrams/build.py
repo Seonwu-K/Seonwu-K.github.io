@@ -213,7 +213,7 @@ D["datahub-langgraph"] = stack("datahub-langgraph", "데이터허브 태그 워�
        node(320, 120, "checks", "성분 확인", "성분 ID 대조"),
        node(490, 120, "search", "근거 조사", "KCIA, Europe PMC"),
        node(660, 120, "scale", "근거 판정", "충분한지 확인", hot=True),
-       node(830, 120, "openai", "설명 초안", "Codex CLI 작성"),
+       node(830, 120, "terminal", "설명 초안", "Codex, Claude Code"),
        node(1000, 120, "shieldcheck", "주장 검증", "근거와 대조", hot=True),
        node(1170, 120, "pencil", "수정", "최대 2회"),
        node(1000, 330, "lock", "코드 규칙 검사", "반영 조건", hot=True, cat="step"),

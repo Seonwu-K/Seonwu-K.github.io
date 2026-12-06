@@ -182,6 +182,13 @@ details.readme summary { cursor: pointer; font-size: 13.5px; font-weight: 600; c
 .readme-body .full { grid-column: 1 / -1; }
 .readme-body h5 { font-size: 13.5px; margin-bottom: 6px; }
 .readme-body ul { display: grid; gap: 5px; }
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 4px; }
+.choices > div { border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; }
+.choices h6 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--ink); }
+.choices p { margin: 0; font-size: 13.5px; line-height: 1.7; }
+.choices .cost { margin-top: 8px; color: var(--muted); }
+.choices .cost b { color: var(--ink-2); margin-right: 6px; }
+@media (max-width: 640px) { .choices { grid-template-columns: 1fr; } }
 
 /* ---------- topology ---------- */
 .files { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
@@ -809,7 +816,7 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--rule); }
 @media print { .ways { display: block; } .ways-tabs { display: none; } .ways .principle[hidden] { display: block !important; margin-bottom: 12px; } .ways .principle .k { display: block; } }
 
 /* ways tabs show only the short label; the sentence title lives in the panel */
-.ways { grid-template-columns: 180px minmax(0, 1fr); }
+@media (min-width: 761px) { .ways { grid-template-columns: 180px minmax(0, 1fr); } }
 .ways-tabs button { padding: 13px 16px; font-size: 15px; font-weight: 700; }
 .ways .principle .ctx { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
 .ways .principle .ctx b { color: var(--accent-ink); margin-right: 6px; }

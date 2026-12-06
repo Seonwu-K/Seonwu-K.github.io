@@ -46,6 +46,7 @@
   const sections = dotLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const progress = document.querySelector('.progress');
   let ticking = false;
+  let lastId = null;
   function update() {
     ticking = false;
     let idx = 0;
@@ -58,6 +59,16 @@
       a.classList.toggle('active', on);
       if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
     });
+    // on narrow screens the menu scrolls sideways: keep the active item in view
+    if (id !== lastId) {
+      lastId = id;
+      const a = links.find(l => l.getAttribute('href') === '#' + id);
+      const bar = a && a.closest('.toc');
+      if (bar && bar.scrollWidth > bar.clientWidth + 1) {
+        const ar = a.getBoundingClientRect(), br = bar.getBoundingClientRect();
+        bar.scrollTo({ left: bar.scrollLeft + ar.left - br.left - (bar.clientWidth - ar.width) / 2 });
+      }
+    }
     dotLinks.forEach((a, i) => a.classList.toggle('active', i === idx));
     if (progress) progress.style.setProperty('--p', String(max > 0 ? Math.min(1, scrollY / max) : 0));
   }
