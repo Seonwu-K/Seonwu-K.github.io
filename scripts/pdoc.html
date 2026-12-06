@@ -276,7 +276,7 @@
       <li>하루 1회 백업을 WAL 아카이빙으로 바꿔 <strong>유실 범위 24시간 → 5분, 전체 복구 약 2분 20초</strong></li>
       <li>게시글 목록 API의 N+1을 목록 전용 DTO로 없애 <strong>쿼리 53회 → 4회, 응답 중앙값 약 11ms → 3.5ms</strong></li>
       <li>구간별 측정으로 프론트 함수의 해외 리전 실행을 찾아 리전 재지정, <strong>응답 0.44초 → 0.07~0.11초</strong></li>
-      <li>큰 파일 전용 백엔드 직접 업로드와 브라우저 HEIC 변환으로 <strong>휴대폰 원본 사진 10MB까지 업로드</strong></li>
+      <li>큰 파일 전용 백엔드 직접 업로드와 브라우저 HEIC 변환으로 <strong>휴대폰 원본 사진까지 10MB 업로드 지원</strong></li>
       <li>포인트 원장을 기준 데이터로 삼고 ArchUnit 규칙으로 변경 경로를 묶어 <strong>모든 포인트 변동 이력 추적</strong></li>
       <li>Codex PR 리뷰, 기능별 E2E 검사 CI, Claude Code 훅으로 <strong>리뷰와 테스트를 거쳐 머지하는 흐름</strong> 구축</li>
     </ul>
@@ -289,8 +289,8 @@
         <div class="fl-n"><b>Spring Boot</b><small>EC2 Docker</small></div><i class="fl-a">→</i>
         <div class="fl-n"><b>PostgreSQL</b><small>EC2 Docker</small></div></div>
       <div class="fl-row"><span class="fl-lane">업로드</span>
-        <div class="fl-n"><b>휴대폰 사진</b><small>HEIC 브라우저 변환</small></div><i class="fl-a"><em>4.5MB 초과</em>→</i>
-        <div class="fl-n hl"><b>백엔드 직접 업로드</b><small>원본 10MB까지</small></div></div>
+        <div class="fl-n"><b>사진 업로드</b><small>PC, 휴대폰(HEIC 변환)</small></div><i class="fl-a"><em>4.5MB 초과</em>→</i>
+        <div class="fl-n hl"><b>백엔드 직접 업로드</b><small>최대 10MB</small></div></div>
       <div class="fl-row"><span class="fl-lane">백업</span>
         <div class="fl-n"><b>PostgreSQL</b><small>변경 로그(WAL)</small></div><i class="fl-a">→</i>
         <div class="fl-n hl"><b>pgBackRest</b><small>전체, 증분, WAL</small></div><i class="fl-a">→</i>
