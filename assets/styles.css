@@ -210,6 +210,10 @@ details.more summary { cursor: pointer; font-size: 13.5px; font-weight: 600; col
 .lessons div { border: 1px solid var(--rule); border-radius: 8px; padding: 12px; }
 .lessons h5 { font-size: 13.5px; margin-bottom: 4px; }
 .lessons p { font-size: 13.5px; }
+.lessons h5 a, .lessons-review a, .commit > ul a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+.lessons-review { margin-top: 12px; font-size: 13.5px; }
+.lessons-review b { color: var(--ink); margin-right: 6px; }
+.repo-link { font-size: 13px; font-weight: 600; color: var(--accent-ink); margin-left: 6px; white-space: nowrap; }
 blockquote { margin: 14px 0 0; padding: 4px 0 4px 14px; border-left: 2px solid var(--accent); color: var(--ink); font-size: 15px; }
 blockquote cite { display: block; margin-top: 4px; font-style: normal; font-size: 12.5px; color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -943,6 +947,14 @@ html.pv .pv-bar span { color: var(--muted); font-size: 13px; }
 #pdoc .pd-sub-head { display: flex; gap: 6px; align-items: baseline; font-size: 11.5px; color: var(--p-muted); }
 #pdoc .pd-sub-head b { font-size: 13px; color: var(--p-ink); }
 #pdoc .pd-stack { margin: 1px 0 4px; font-size: 10.5px; color: var(--p-muted); }
+#pdoc .pd-repo { color: var(--p-acc) !important; text-decoration: none !important; }
+#pdoc .pd-repo::after { content: " ↗"; font-size: 11px; }
+#pdoc .pd-crit { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin-top: 8px; }
+#pdoc .pd-crit > div { border-left: 2px solid var(--p-acc2); padding: 1px 0 1px 9px; }
+#pdoc .pd-crit a { font-weight: 700; font-size: 11.5px; color: var(--p-acc); text-decoration: none; }
+#pdoc .pd-crit p { margin: 1px 0 0; font-size: 10.5px; line-height: 1.5; }
+#pdoc .pd-review { margin: 8px 0 0; font-size: 11px; }
+#pdoc .pd-review b { color: var(--p-ink); margin-right: 4px; }
 /* 흐름도 */
 #pdoc .fl { display: flex; flex-direction: column; gap: 7px; }
 #pdoc .fl-row { display: flex; align-items: center; gap: 5px; }
