@@ -192,6 +192,7 @@
         <li>자동 롤백 때문에 배포 실패를 48시간 뒤에야 알게 된 문제를, 배포 ID별 Discord 실패 알림을 만들어 해결해 롤백된 배포 실패 감지 48시간 → 34초 (스테이징 실측)</li>
         <li>공공데이터 원료 22,013건에 소비자용 성분 설명이 없던 문제를, 코드 규칙 검사와 LLM 근거 검토를 나눈 Codex와 Claude Code 파이프라인으로 해결해 원료 22,013건 전체의 성분 설명을 운영 서비스에 반영</li>
         <li>부하 테스트에서 확인된 DB CPU 병목의 원인을 pg_stat_statements로 추적하고, 화면에 쓰지 않는 성분 조회를 없애 DB 평균 CPU 67.99% → 33.68% (스테이징 실측)</li>
+        <li>운영 지표를 매번 PostHog에서 직접 찾아보던 문제를, 고정 쿼리 10개 수집과 Claude Code 예약 작업의 기준표 해석으로 나눠 Discord 일일 운영 리포트로 자동화 (2026.12 시범 운영)</li>
       </ul>
       <div class="proj-tabs" role="tablist" aria-label="Poudy 자세히 보기" data-proj-tabs>
         <button type="button" role="tab" id="poudy-tab-all" aria-controls="poudy-svc poudy-arch poudy-trouble" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>전체보기</button>
@@ -224,7 +225,7 @@
               <li>인프라: 프론트엔드, 백엔드, 모니터링 서버 운영 환경과 CodePipeline 배포</li>
               <li>데이터: 원료 데이터 파이프라인, 데이터허브, 관리자 화면과 API, 승인 이력</li>
               <li>성능: k6 부하 테스트, pg_stat_statements 기반 쿼리 개선</li>
-              <li>운영: 모니터링과 Discord 알림, 장애 대응과 기록</li>
+              <li>운영: 모니터링과 Discord 알림, 일일 운영 리포트 자동화, 장애 대응과 기록</li>
               <li>기획과 마케팅: 사용자 인터뷰 기반 기능 기획, 스레드 홍보, PostHog 지표 분석</li>
             </ul>
             </div>
@@ -237,6 +238,7 @@
               <li><b>성분 유사 제품 계산 이관</b>: 기존 계산 작업을 데이터허브로 옮기고, 스테이징에서 1,226쌍의 대상과 점수가 운영 결과와 일치함을 확인</li>
               <li><b>유튜버 추천 제품</b>: Gemini로 데이터를 수집하고, Claude로 운영 DB를 설계해 정제한 데이터를 적재한 뒤 API 개발</li>
               <li><b>운영 관리자 페이지</b>: 공지사항 기능과 피드백, 문의글 조회와 처리 기능 개발</li>
+              <li><b>일일 운영 리포트</b>: GitHub Actions가 PostHog 고정 쿼리 10개로 집계값만 모으고(개인 식별 열이 보이면 수집 실패), Claude Code 예약 작업이 기준표로 해석해 팀 Discord에 보내도록 수집과 해석을 분리 (2026.12 시범 운영)</li>
             </ul>
             </div>
             <div class="full">
@@ -1128,12 +1130,12 @@
       <li>엑셀과 파일로 관리하던 성분 태그를 <strong>근거 검토, 승인, 변경 이력을 다루는 관리자 시스템</strong>으로 옮겨 모든 변경 추적</li>
       <li>pg_stat_statements로 DB CPU 병목을 추적하고 불필요한 성분 조회를 없애 <strong>DB 평균 CPU 67.99% → 33.68%</strong> (스테이징)</li>
       <li>Nginx 공개 API 캐시를 14개 경로로 넓혀 <strong>상품 상세 p95 102.12ms → 16.42ms</strong>, 백엔드 호출 600 → 3회 (스테이징)</li>
-      <li>Gradle, CodeBuild 캐시로 <strong>운영 백엔드 빌드 114.6초 → 61.9초</strong> (46% 단축)</li>
+      <li>PostHog 고정 쿼리 수집과 Claude Code 해석을 나눈 <strong>Discord 일일 운영 리포트 자동화</strong> (2026.12 시범 운영)</li>
       <li>배포 ID별 Discord 실패 알림으로 <strong>롤백된 배포 실패 감지 48시간 → 34초</strong> (스테이징 실측)</li>
       <li>사용자 의견에서 <strong>유튜버 추천 기능</strong>을 제안하고 채널 선정, 제품 언급 수집부터 DB와 API까지 만들어 출시</li>
     </ul>
     <h3 class="pd-h">아키텍처</h3>
-    <p class="pd-cap">요청은 Nginx를 거쳐 Spring Boot로, 배포는 CodePipeline으로, 장애와 배포 실패는 팀 Discord로 모입니다.</p>
+    <p class="pd-cap">요청은 Nginx를 거쳐 Spring Boot로, 배포는 CodePipeline으로, 장애와 배포 실패, 일일 운영 지표는 팀 Discord로 모입니다.</p>
     <div class="fl">
       <div class="fl-row"><span class="fl-lane">요청</span>
         <div class="fl-n"><b>웹, Android 앱</b><small>poudy.site</small></div><i class="fl-a">→</i>
@@ -1154,6 +1156,11 @@
         <div class="fl-n"><b>CodeDeploy</b><small>배포 상태</small></div><i class="fl-a">→</i>
         <div class="fl-n hl"><b>배포 상태 수집기</b><small>롤백된 실패 확인</small></div><i class="fl-a">→</i>
         <div class="fl-n"><b>팀 Discord</b><small>34초 뒤 알림</small></div></div>
+      <div class="fl-row"><span class="fl-lane">운영 지표</span>
+        <div class="fl-n"><b>PostHog</b><small>서비스 이벤트</small></div><i class="fl-a">→</i>
+        <div class="fl-n"><b>GitHub Actions</b><small>고정 쿼리 10개 수집</small></div><i class="fl-a">→</i>
+        <div class="fl-n hl"><b>Claude Code</b><small>예약 작업, 기준표 해석</small></div><i class="fl-a">→</i>
+        <div class="fl-n"><b>팀 Discord</b><small>일일 리포트</small></div></div>
       <div class="fl-row"><span class="fl-lane">데이터</span>
         <div class="fl-n"><b>근거 조사</b><small>KCIA, Europe PMC</small></div><i class="fl-a">→</i>
         <div class="fl-n"><b>설명 초안</b><small>LLM 에이전트</small></div><i class="fl-a">→</i>
