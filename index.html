@@ -189,10 +189,10 @@
         <div class="metric"><b>67.99 → 33.68%</b><span>DB 평균 CPU (스테이징 실측)</span></div>
       </div>
       <ul class="highlights">
-        <li>자동 롤백 때문에 배포 실패를 48시간 뒤에야 알게 된 문제를, 배포 ID별 Discord 실패 알림을 만들어 해결해 롤백된 배포 실패 감지 48시간 → 34초 (스테이징 실측)</li>
-        <li>공공데이터 원료 22,013건에 소비자용 성분 설명이 없던 문제를, 코드 규칙 검사와 LLM 근거 검토를 나눈 Codex와 Claude Code 파이프라인으로 해결해 원료 22,013건 전체의 성분 설명을 운영 서비스에 반영</li>
+        <li>자동 롤백으로 인해 배포 실패를 48시간 뒤에야 인지하던 구조에 배포 ID별 Discord 실패 알림을 도입해 배포 실패 감지 48시간 → 34초 (스테이징 실측)</li>
+        <li>소비자용 설명이 비어 있던 공공데이터 원료 22,013건에 대해, 코드 규칙 검사와 LLM 근거 검토를 나눈 Codex와 Claude Code 파이프라인을 구축해 원료 22,013건 전체의 설명을 운영 서비스에 반영</li>
         <li>부하 테스트에서 확인된 DB CPU 병목의 원인을 pg_stat_statements로 추적하고, 화면에 쓰지 않는 성분 조회를 없애 DB 평균 CPU 67.99% → 33.68% (스테이징 실측)</li>
-        <li>운영 지표를 매번 PostHog에서 직접 찾아보던 문제를, 고정 쿼리 10개 수집과 Claude Code 예약 작업의 기준표 해석으로 나눠 Discord 일일 운영 리포트로 자동화 (2026.12 시범 운영)</li>
+        <li>매번 PostHog에서 수동으로 확인하던 운영 지표를, 고정 쿼리 10개 수집과 Claude Code 기준표 해석을 묶은 일일 배치로 자동화해 핵심 지표 10종의 Discord 일일 리포트 구축</li>
       </ul>
       <div class="proj-tabs" role="tablist" aria-label="Poudy 자세히 보기" data-proj-tabs>
         <button type="button" role="tab" id="poudy-tab-all" aria-controls="poudy-svc poudy-arch poudy-trouble" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>전체보기</button>
@@ -707,11 +707,11 @@
       </div></li>
       <li><button type="button" class="case-card" data-case="log-likes" aria-haspopup="dialog">
         <span class="case-top"><span class="tag fix">개선</span><span class="ts">2026-07</span></span>
-        <span class="ttl">같은 사용자의 동시 좋아요 요청이 중복 오류를 내던 문제를 비관적 락과 멱등 API로 해결</span>
+        <span class="ttl">동시 요청에서 중복 오류가 나던 좋아요 API에 비관적 락과 멱등 API 적용</span>
         <span class="res">실패 200 → 0</span>
         <span class="more-hint">자세히 보기 →</span>
       </button>
-      <div class="case-body" id="log-likes" hidden data-title="같은 사용자의 동시 좋아요 요청이 중복 오류를 내던 문제를 비관적 락과 멱등 API로 해결">
+      <div class="case-body" id="log-likes" hidden data-title="동시 요청에서 중복 오류가 나던 좋아요 API에 비관적 락과 멱등 API 적용">
         <p class="case-meta"><span class="tag fix">개선</span><span class="ts">2026-07</span><span class="svc">layer-archive</span><span class="res">실패 200 → 0</span></p>
         <figure class="fig">
             <div class="dg-frame"><!-- dg:concurrent-likes --><div class="dgx likes" data-dg="concurrent-likes" role="img" aria-label="동시 좋아요 요청 처리 비교와 재시도 결과"><div class="seq-pair"><section class="seq-col bad"><h5>변경 전 <b>잠금 없는 토글 API</b></h5><svg class="seq" viewBox="0 0 460 460" aria-hidden="true"><line class="life" x1="70" y1="44" x2="70" y2="410"/><rect class="actor" x="14" y="8" width="112" height="34" rx="8"/><text class="at" x="70" y="30" text-anchor="middle">요청 A</text><line class="life" x1="230" y1="44" x2="230" y2="410"/><rect class="actor" x="174" y="8" width="112" height="34" rx="8"/><text class="at" x="230" y="30" text-anchor="middle">요청 B</text><line class="life" x1="390" y1="44" x2="390" y2="410"/><rect class="actor" x="334" y="8" width="112" height="34" rx="8"/><text class="at" x="390" y="30" text-anchor="middle">DB</text><path class="msg" d="M70 78 H384" marker-end="url(#dg-ar-m)"/><text class="mt" x="230.0" y="71" text-anchor="middle">좋아요 있나?</text><path class="msg" d="M230 118 H384" marker-end="url(#dg-ar-m)"/><text class="mt" x="310.0" y="111" text-anchor="middle">좋아요 있나?</text><path class="msg dash" d="M390 158 H76" marker-end="url(#dg-ar-m)"/><text class="mt" x="230.0" y="151" text-anchor="middle">없음</text><path class="msg dash" d="M390 198 H236" marker-end="url(#dg-ar-m)"/><text class="mt" x="310.0" y="191" text-anchor="middle">없음</text><path class="msg" d="M70 238 H384" marker-end="url(#dg-ar-m)"/><text class="mt" x="230.0" y="231" text-anchor="middle">INSERT</text><path class="msg" d="M230 278 H384" marker-end="url(#dg-ar-m)"/><text class="mt" x="310.0" y="271" text-anchor="middle">INSERT</text><path class="msg dash" d="M390 318 H76" marker-end="url(#dg-ar-m)"/><text class="mt" x="230.0" y="311" text-anchor="middle">성공</text><path class="msg dash" d="M390 358 H236" marker-end="url(#dg-ar-m)"/><text class="mt" x="310.0" y="351" text-anchor="middle">중복 키 오류</text><rect class="res" x="20" y="416" width="420" height="32" rx="8"/><text class="rt" x="230" y="437" text-anchor="middle">요청 B 실패</text></svg></section><section class="seq-col good"><h5>변경 후 <b>비관적 락과 상태 지정 API</b></h5><svg class="seq" viewBox="0 0 460 460" aria-hidden="true"><line class="life" x1="70" y1="44" x2="70" y2="410"/><rect class="actor" x="14" y="8" width="112" height="34" rx="8"/><text class="at" x="70" y="30" text-anchor="middle">요청 A</text><line class="life" x1="230" y1="44" x2="230" y2="410"/><rect class="actor" x="174" y="8" width="112" height="34" rx="8"/><text class="at" x="230" y="30" text-anchor="middle">요청 B</text><line class="life" x1="390" y1="44" x2="390" y2="410"/><rect class="actor" x="334" y="8" width="112" height="34" rx="8"/><text class="at" x="390" y="30" text-anchor="middle">DB</text><path class="msg" d="M70 78 H384" marker-end="url(#dg-ar-m)"/><text class="mt" x="230.0" y="71" text-anchor="middle">SELECT user FOR UPDATE</text><path class="msg" d="M230 118 H384" marker-end="url(#dg-ar-m)"/><text class="mt" x="310.0" y="111" text-anchor="middle">SELECT user FOR UPDATE</text><rect class="note" x="184" y="142" width="92" height="26" rx="6"/><text class="nt" x="230" y="160" text-anchor="middle">잠금 대기</text><path class="msg" d="M70 198 H384" marker-end="url(#dg-ar-m)"/><text class="mt" x="230.0" y="191" text-anchor="middle">저장 후 커밋</text><path class="msg dash" d="M390 238 H236" marker-end="url(#dg-ar-m)"/><text class="mt" x="310.0" y="231" text-anchor="middle">A 커밋 후 잠금 획득</text><path class="msg" d="M230 278 H384" marker-end="url(#dg-ar-m)"/><text class="mt" x="310.0" y="271" text-anchor="middle">liked=true</text><path class="msg dash" d="M390 318 H236" marker-end="url(#dg-ar-m)"/><text class="mt" x="310.0" y="311" text-anchor="middle">이미 좋아요, 변경 없음</text><rect class="res" x="20" y="416" width="420" height="32" rx="8"/><text class="rt" x="230" y="437" text-anchor="middle">좋아요 1개, 오류 없음</text></svg></section></div><section class="retry"><h5>같은 요청을 다시 보냈을 때</h5><div class="rt-grid"><span></span><span class="th">첫 요청</span><span class="th">재시도</span><span class="api">토글 API</span><span class="cell">꺼짐 → 켜짐</span><span class="cell bad">켜짐 → 꺼짐</span><span class="api">상태 지정 API<br><code>liked: true</code></span><span class="cell">꺼짐 → 켜짐</span><span class="cell good">켜짐 → 켜짐</span></div></section></div><!-- /dg:concurrent-likes --></div>
@@ -1097,7 +1097,7 @@
         <div class="pd-sub-head"><b>IT 기술 뉴스 RAG 챗봇</b> 졸업 캡스톤, 개인 개발 <time>2025.03 ~ 2025.06</time></div>
         <p class="pd-stack">LangChain, ChromaDB, SolarLLM, IT 뉴스 3,385건 | <a href="https://github.com/Seonwu-K/RAG-news-chatbot">GitHub</a></p>
         <ul>
-          <li>LLM이 기사에 없는 내용을 답하는 문제를, RAG와 직접 설계한 평가 지표와 테스트셋으로 검증하며 개선해 <strong>정확도 82% → 93%, 환각률 46.7% → 8.5%</strong></li>
+          <li>기사에 없는 내용을 답하던 LLM 챗봇을 RAG와 직접 설계한 평가 지표, 테스트셋으로 검증하며 개선해 <strong>정확도 82% → 93%, 환각률 46.7% → 8.5%</strong></li>
           <li>졸업논문: “LangChain을 활용한 뉴스 QA RAG 설계 및 프롬프트 기법 분석”</li>
         </ul>
       </div>
